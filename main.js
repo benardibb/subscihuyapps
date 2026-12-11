@@ -96,26 +96,6 @@
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!fine) return;
 
-  // Hero parallax (mouse)
-  var hero = document.querySelector('.hero');
-  var vis = document.querySelector('[data-parallax]');
-  if (hero && vis) {
-    var raf = 0;
-    hero.addEventListener('pointermove', function (e) {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        var r = hero.getBoundingClientRect();
-        vis.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-        vis.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-      });
-    });
-    hero.addEventListener('pointerleave', function () {
-      vis.style.setProperty('--px', 0);
-      vis.style.setProperty('--py', 0);
-    });
-  }
-
   // Spotlight on feature cards
   document.querySelectorAll('[data-spot]').forEach(function (card) {
     card.addEventListener('pointermove', function (e) {
