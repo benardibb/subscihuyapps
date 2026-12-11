@@ -195,9 +195,9 @@ section[id] { scroll-margin-top: 80px; }
 /* Hero dengan karakter */
 .hero { padding: 64px 0 0; background: linear-gradient(180deg, #fff 0%, var(--soft) 100%); border-bottom: 1px solid var(--line); overflow: hidden; }
 .hero-grid { align-items: end; }
-.hero-copy { padding-bottom: 88px; align-self: center; }
+.hero-copy { padding-bottom: 88px; align-self: center; position: relative; z-index: 1; }
 .hero-visual { position: relative; display: flex; justify-content: center; align-items: flex-end; }
-.hero-blob { position: absolute; left: 50%; bottom: -120px; transform: translateX(-50%); width: 92%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #E4DEFF 0%, var(--accent-soft) 55%, rgba(238,234,255,0) 72%); }
+.hero-blob { position: absolute; left: 50%; bottom: -120px; transform: translateX(-50%); width: min(92%, 560px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #E4DEFF 0%, var(--accent-soft) 55%, rgba(238,234,255,0) 72%); }
 .hero-visual img { position: relative; display: block; width: 100%; max-width: 560px; height: auto; }
 .chip { position: absolute; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 10px 10px; box-shadow: 0 16px 32px -14px rgba(23,21,43,.28); white-space: nowrap; }
 .chip b { display: block; font-size: 13px; line-height: 1.3; }
@@ -206,7 +206,7 @@ section[id] { scroll-margin-top: 80px; }
 .chip-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--accent-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .chip-ok { background: #E1F5EE; }
 .chip-ok svg { stroke: var(--ok); stroke-width: 2.6; }
-.chip-1 { left: 0; top: 10%; }
+.chip-1 { left: 0; top: 47%; }
 .chip-2 { right: 0; bottom: 14%; }
 .apps { padding-top: 72px; }
 
@@ -221,7 +221,7 @@ section[id] { scroll-margin-top: 80px; }
   .chip { padding: 8px 10px 8px 8px; }
   .chip-ic { width: 28px; height: 28px; }
   .chip small { display: none; }
-  .chip-1 { left: 0; top: 4%; }
+  .chip-1 { left: 0; top: 50%; }
   .chip-2 { right: 0; bottom: 10%; }
   .apps { padding-top: 56px; }
 }
