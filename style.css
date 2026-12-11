@@ -208,35 +208,28 @@ section[id] { scroll-margin-top: 80px; }
   .apps { padding-top: 56px; }
 }
 
-/* Hero: figure + 3 chip keunggulan */
+/* Hero: figure + 3 chip keunggulan (posisi acak, aman dari wajah & HP) */
 .hero-figure { position: relative; width: 100%; max-width: 540px; }
 .hero-figure img { display: block; width: 100%; height: auto; }
-.chips { list-style: none; margin: 0; padding: 0; position: absolute; left: -52px; top: 1%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.chip { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 7px 14px 7px 7px; box-shadow: 0 14px 30px -14px rgba(23,21,43,.30); white-space: nowrap; }
-.chip b { font-size: 14px; font-weight: 600; }
-.chip:nth-child(2) { margin-left: 0; }
-.chip-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); flex: none; }
-.chip-ic svg { width: 18px; height: 18px; fill: none; stroke: var(--accent-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chips { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
+.chip { position: absolute; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px 6px 6px; box-shadow: 0 14px 30px -14px rgba(23,21,43,.30); pointer-events: auto; }
+.chip b { font-size: 13px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.chip-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); flex: none; }
+.chip-ic svg { width: 17px; height: 17px; fill: none; stroke: var(--accent-dark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .chip-ok { background: #E1F5EE; }
 .chip-ok svg { stroke: var(--ok); stroke-width: 2.6; }
+.chip:nth-child(1) { left: -40px; top: 6%; }                 /* kiri atas, di atas tangan */
+.chip:nth-child(2) { left: -52px; top: 49%; }                /* kiri tengah, di bawah tangan */
+.chip:nth-child(2) b, .chip:nth-child(3) b { white-space: normal; max-width: 92px; }
+.chip:nth-child(3) { right: -2%; bottom: 3%; }               /* kanan bawah, di bawah HP */
 
 @media (max-width: 960px) {
   .hero-figure { max-width: 460px; }
-  .chips { left: -24%; }
 }
 @media (max-width: 720px) {
   .hero-visual { flex-direction: column; align-items: center; }
   .hero-figure { display: flex; flex-direction: column; align-items: center; }
-  .chips { position: static; order: -1; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
-  .chip:nth-child(2) { margin-left: 0; }
-  .chip { padding: 6px 12px 6px 6px; }
-  .chip-ic { width: 28px; height: 28px; }
-  .chip b { font-size: 13px; }
-}
-@media (min-width: 961px) {
-  .chips { left: -52px; }
-  .chip b { white-space: normal; max-width: 92px; line-height: 1.25; }
-  .chip { padding: 5px 12px 5px 5px; gap: 8px; }
-  .chip-ic { width: 28px; height: 28px; }
-  .chip b { font-size: 13px; }
+  .chips { position: static; order: -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+  .chip { position: static; }
+  .chip:nth-child(2) b, .chip:nth-child(3) b { white-space: nowrap; max-width: none; }
 }
